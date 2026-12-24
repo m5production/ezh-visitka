@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
+const ogImage = new URL(`${baseUrl}assets/og-image.jpg`, Astro.site ?? Astro.url.origin);
+const ymId = import.meta.env.PUBLIC_YM_ID;
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#101820" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="ru_RU" />
+    <link rel="icon" href={`${baseUrl}favicon.svg`} type="image/svg+xml" />
+  </head>
+  <body>
+    <slot />
+    {
+      ymId && (
+        <>
+          <script is:inline define:vars={{ ymId }}>
+            (function (m, e, t, r, i, k, a) {
+              m[i] =
+                m[i] ||
+                function () {
+                  (m[i].a = m[i].a || []).push(arguments);
+                };
+              m[i].l = 1 * new Date();
+              for (var j = 0; j < e.scripts.length; j++) {
+                if (e.scripts[j].src === r) return;
+              }
+              k = e.createElement(t);
+              a = e.getElementsByTagName(t)[0];
+              k.async = 1;
+              k.src = r;
+              a.parentNode.insertBefore(k, a);
+            })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+
+            ym(ymId, 'init', {
+              clickmap: true,
+              trackLinks: true,
+              accurateTrackBounce: true,
+            });
+
+            document.addEventListener('click', function (event) {
+              var target = event.target instanceof Element ? event.target.closest('[data-event]') : null;
+              if (!target || typeof window.ym !== 'function') return;
+              window.ym(ymId, 'reachGoal', target.getAttribute('data-event'));
+            });
+          </script>
+          <noscript>
+            <div>
+              <img src={`https://mc.yandex.ru/watch/${ymId}`} style="position:absolute; left:-9999px;" alt="" />
+            </div>
+          </noscript>
+        </>
+      )
+    }
+  </body>
+</html>

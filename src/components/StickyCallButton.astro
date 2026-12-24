@@ -1,0 +1,8 @@
+---
+import { PHONE_DISPLAY, PHONE_HREF } from '../content/site';
+---
+
+<a class="sticky-call" href={PHONE_HREF} data-event="click_phone" aria-label={`Позвонить по номеру ${PHONE_DISPLAY}`}>
+  <span>Позвонить</span>
+  <strong>{PHONE_DISPLAY}</strong>
+</a>

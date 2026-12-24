@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import {
+  BRAND,
+  SERVICE_AREA_SHORT,
+  PHONE_DISPLAY,
+  PHONE_HREF,
+  TELEGRAM_URL,
+  WORKING_HOURS,
+  MINIMUM_ORDER,
+} from '../content/site';
+import doorLockImage from '../assets/gallery/door-lock.jpg';
+---
+
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>{WORKING_HOURS} · {SERVICE_AREA_SHORT}</p>
+      <h1>{BRAND}</h1>
+      <p class="hero-lead">
+        Срочный выезд для вскрытия квартир, гаражей и автомобилей. Замена, врезка и ремонт замков.
+      </p>
+      <div class="hero-actions" aria-label="Способы связи">
+        <a class="button button-primary" href={PHONE_HREF} data-event="click_phone">Позвонить: {PHONE_DISPLAY}</a>
+        <a class="button button-secondary" href={TELEGRAM_URL} target="_blank" rel="noreferrer" data-event="click_telegram">Написать в Telegram</a>
+      </div>
+      <ul class="hero-facts">
+        <li>Цена согласуется до начала работ</li>
+        <li>Минимальный заказ — {MINIMUM_ORDER}</li>
+        <li>Механические и комбинированные замки</li>
+      </ul>
+    </div>
+    <div class="hero-media">
+      <Image
+        src={doorLockImage}
+        alt="Открытая входная дверь с замком после аккуратного вскрытия"
+        widths={[420, 640, 900]}
+        sizes="(max-width: 860px) 100vw, 42vw"
+        format="webp"
+        quality={82}
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="hero-badge" aria-label="На связи круглосуточно">
+        <strong>24/7</strong>
+        <span>на связи</span>
+      </div>
+    </div>
+  </div>
+</section>

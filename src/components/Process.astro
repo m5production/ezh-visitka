@@ -1,0 +1,28 @@
+---
+import { STEPS } from '../content/site';
+---
+
+<section class="section" aria-labelledby="process-title">
+  <div class="container">
+    <div class="section-heading">
+      <p class="section-kicker">Как проходит работа</p>
+      <h2 id="process-title">От звонка до открытой двери</h2>
+    </div>
+    <ol class="process-list">
+      {
+        STEPS.map((step, index) => (
+          <li>
+            <span class="step-number" aria-hidden="true">{index + 1}</span>
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="legal-note">
+      Мастер может попросить документы или иное подтверждение права доступа к квартире, гаражу или автомобилю. Это необходимо для законного выполнения работы.
+    </div>
+  </div>
+</section>

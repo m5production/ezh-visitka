@@ -1,0 +1,36 @@
+---
+import { MINIMUM_ORDER, SERVICE_GROUPS, LOCK_TYPES } from '../content/site';
+---
+
+<section class="section" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <div class="section-heading">
+      <p class="section-kicker">Услуги и цены</p>
+      <h2 id="services-title">Сколько стоит вскрытие и замена замка</h2>
+      <p>
+        Цены ориентировочные: итоговая стоимость зависит от замка, двери и сложности работы. Стоимость согласуется до начала работ.
+      </p>
+    </div>
+    <div class="service-groups">
+      {
+        SERVICE_GROUPS.map((group) => (
+          <article class="service-group">
+            <h3>{group.title}</h3>
+            <ul>
+              {group.items.map((item) => (
+                <li>
+                  <span>{item.name}</span>
+                  <strong>{item.price}</strong>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+    <div class="service-note">
+      <p><strong>Минимальная сумма заказа:</strong> {MINIMUM_ORDER}.</p>
+      <p><strong>Типы замков:</strong> {LOCK_TYPES.join(', ')}.</p>
+    </div>
+  </div>
+</section>

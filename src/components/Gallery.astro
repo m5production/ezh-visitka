@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import brokenKeyImage from '../assets/gallery/broken-key.jpg';
+import doorLockImage from '../assets/gallery/door-lock.jpg';
+import garageLockImage from '../assets/gallery/garage-lock.jpg';
+
+const photos = [
+  {
+    src: doorLockImage,
+    alt: 'Вскрытый дверной замок без видимых повреждений двери',
+    caption: 'Вскрытие дверного замка',
+  },
+  {
+    src: garageLockImage,
+    alt: 'Навесной замок на гаражной двери перед вскрытием',
+    caption: 'Вскрытие гаража',
+  },
+  {
+    src: brokenKeyImage,
+    alt: 'Обломок ключа, извлечённый из замка',
+    caption: 'Извлечение обломка ключа',
+  },
+];
+---
+
+<section class="section section-muted" aria-labelledby="gallery-title">
+  <div class="container">
+    <div class="section-heading">
+      <p class="section-kicker">Фотографии работ</p>
+      <h2 id="gallery-title">Реальные примеры выездов</h2>
+    </div>
+    <div class="gallery-grid">
+      {
+        photos.map((photo) => (
+          <figure>
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              widths={[360, 540, 720]}
+              sizes="(max-width: 760px) 100vw, 33vw"
+              format="webp"
+              quality={80}
+              loading="lazy"
+            />
+            <figcaption>{photo.caption}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,34 @@
+---
+import {
+  PHONE_DISPLAY,
+  PHONE_HREF,
+  TELEGRAM_URL,
+  AVITO_URL,
+  WORKING_HOURS,
+  SERVICE_AREA,
+} from '../content/site';
+---
+
+<section class="section contacts-section" id="contacts" aria-labelledby="contacts-title">
+  <div class="container contacts-grid">
+    <div>
+      <p class="section-kicker">Контакты</p>
+      <h2 id="contacts-title">Нужно срочно открыть замок?</h2>
+      <p class="contacts-lead">
+        Позвоните и коротко опишите ситуацию: где находитесь, какая дверь или автомобиль, что произошло с ключом или замком.
+      </p>
+      <div class="contact-actions">
+        <a class="button button-primary" href={PHONE_HREF} data-event="click_phone">Позвонить: {PHONE_DISPLAY}</a>
+        <a class="button button-secondary" href={TELEGRAM_URL} target="_blank" rel="noreferrer" data-event="click_telegram">Telegram</a>
+        <a class="button button-ghost" href={AVITO_URL} target="_blank" rel="noreferrer" data-event="click_avito">Объявление на Авито</a>
+      </div>
+    </div>
+    <div class="contact-card">
+      <h3>Зона выезда</h3>
+      <ul>
+        {SERVICE_AREA.map((place) => <li>{place}</li>)}
+      </ul>
+      <p>{WORKING_HOURS}</p>
+    </div>
+  </div>
+</section>

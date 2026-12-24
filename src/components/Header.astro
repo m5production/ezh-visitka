@@ -1,0 +1,15 @@
+---
+import { BRAND, PHONE_DISPLAY, PHONE_HREF } from '../content/site';
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Вернуться к началу страницы">{BRAND}</a>
+    <nav class="header-nav" aria-label="Основная навигация">
+      <a href="#services">Цены</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="header-phone" href={PHONE_HREF} data-event="click_phone">{PHONE_DISPLAY}</a>
+  </div>
+</header>

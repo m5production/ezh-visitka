@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import Benefits from '../components/Benefits.astro';
+import Process from '../components/Process.astro';
+import Gallery from '../components/Gallery.astro';
+import Reviews from '../components/Reviews.astro';
+import Faq from '../components/Faq.astro';
+import Contacts from '../components/Contacts.astro';
+import StickyCallButton from '../components/StickyCallButton.astro';
+import { BRAND, PHONE_HREF, AVITO_URL, SERVICE_AREA } from '../content/site';
+
+const title = 'Аварийное вскрытие замков — Снежинск и соседние города';
+const description =
+  'Круглосуточное аварийное вскрытие замков в Снежинске и соседних населённых пунктах. Вскрытие квартир, гаражей и автомобилей, замена и ремонт замков.';
+const pageUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).toString();
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Locksmith',
+  name: BRAND,
+  url: pageUrl,
+  telephone: PHONE_HREF.replace('tel:', ''),
+  priceRange: '1500–4000 RUB',
+  openingHours: 'Mo-Su 00:00-23:59',
+  areaServed: SERVICE_AREA.map((name) => ({ '@type': 'Place', name })),
+  sameAs: [AVITO_URL],
+};
+---
+
+<BaseLayout title={title} description={description}>
+  <Header />
+  <main>
+    <Hero />
+    <Services />
+    <Benefits />
+    <Process />
+    <Gallery />
+    <Reviews />
+    <Faq />
+    <Contacts />
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>{BRAND}</p>
+      <a href={`${import.meta.env.BASE_URL}privacy/`}>Политика конфиденциальности</a>
+    </div>
+  </footer>
+  <StickyCallButton />
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+</BaseLayout>
